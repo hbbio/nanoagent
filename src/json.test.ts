@@ -35,6 +35,16 @@ describe("stringify", () => {
     );
   });
 
+  it("stringify_preservesSparseArrayPositionsAsNull", () => {
+    const values = new Array<number>(5);
+    values[1] = 10;
+    values[3] = 20;
+
+    expect(JSON.parse(stringify({ values }))).toEqual({
+      values: [null, 10, null, 20, null]
+    });
+  });
+
   it("serializes objects correctly", () => {
     expect(stringify({ a: 1, b: "hi" })).toBe(
       `{

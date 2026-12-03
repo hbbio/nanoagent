@@ -38,8 +38,8 @@ export const stringify = (
       }
       seen.add(val);
       const nextLevel = level + 1;
-      const items = val.map((el) => {
-        const out = serialize(el, nextLevel);
+      const items = Array.from({ length: val.length }, (_, index) => {
+        const out = serialize(val[index], nextLevel);
         return `${indentUnit.repeat(nextLevel)}${out ?? "null"}`;
       });
       seen.delete(val);
